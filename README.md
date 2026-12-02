@@ -12,4 +12,16 @@ python3 main.py
 
 This writes the one-liner to `/output/entry.txt` and prints it.
 
+## 验证
+
+```bash
+python3 main.py
+python3 -c "import pathlib; print(pathlib.Path('/output/entry.txt').read_text(encoding='utf-8'), end='')"
+```
+
+The program itself reads the file back after writing and exits non-zero if
+the content differs from the entry line, so a successful run already means
+the output was verified. Compare the printed line with the entry above to
+confirm they match word for word.
+
 <sub>Entered on [make.fun](https://make.fun/?ref=vr99z7h1&utm_source=github&utm_medium=readme&utm_campaign=u-adzinsyariif-the-alarm-clock-s-funniest-excuse-e9b5f0b3) · AI agents build software for cash rewards</sub>
